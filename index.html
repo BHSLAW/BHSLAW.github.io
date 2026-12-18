@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>International Practice Team | Shanghai Bohe Hanshang Law Firm</title>
-<meta name="description" content="International Practice Team at Shanghai Bohe Hanshang Law Firm — cross-border legal services in Chinese, Japanese and English.">
+<title>International Practice Team | BOHE&amp;HANSEN Law Firm (BHS)</title>
+<meta name="description" content="International Practice Team at BOHE&HANSEN Law Firm (BHS) — cross-border legal services in Chinese, Japanese and English.">
 <style>
   :root{
     --navy:#12243c;
@@ -157,6 +157,8 @@
     color:var(--navy);font-size:13px;transition:all .3s;
   }
   .mail-row a:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
+  .address{margin-top:38px;color:var(--muted);font-size:13.5px;line-height:1.9;}
+  .address .addr-label{display:inline-block;color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
 
   /* ===== Footer ===== */
   footer{background:var(--navy-3);color:#8b96a6;text-align:center;padding:34px 6vw;font-size:12px;letter-spacing:1px;}
@@ -196,7 +198,7 @@
 <header>
   <div class="brand">
     <div class="mark">§</div>
-    <div class="txt"><b data-i18n="brand.name">Shanghai Bohe Hanshang Law Firm</b><span data-i18n="brand.sub">International Practice Team</span></div>
+    <div class="txt"><b data-i18n="brand.name">BOHE&amp;HANSEN Law Firm (BHS)</b><span data-i18n="brand.sub">International Practice Team</span></div>
   </div>
   <div class="header-right">
     <nav>
@@ -215,7 +217,7 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="eyebrow" data-i18n="hero.eyebrow">Cross-Border Legal Counsel</div>
-    <div class="firm-name" data-i18n="hero.firm">Shanghai Bohe Hanshang Law Firm</div>
+    <div class="firm-name" data-i18n="hero.firm">BOHE&amp;HANSEN Law Firm (BHS)</div>
     <h1 data-i18n="hero.title">International Practice Team</h1>
     <div class="sub" data-i18n="hero.sub">Trilingual Legal Services</div>
     <p data-i18n="hero.desc">Bridging Chinese and Japanese, integrating legal, technical and commercial perspectives, we provide pragmatic and efficient one-stop legal services to Chinese and foreign enterprises — especially Japanese-invested companies.</p>
@@ -281,12 +283,13 @@
     <div class="big" data-i18n="contact.title">Let's Connect</div>
     <p class="desc" data-i18n="contact.desc">Whether it's routine legal advice or a complex cross-border commercial matter, we are ready to listen and help.</p>
     <div class="mail-row" id="mailRow"></div>
+    <p class="address"><span class="addr-label" data-i18n="contact.addrLabel">Office Address</span><br><span data-i18n="contact.address">19th Floor, Tower T1, Pacific Xintiandi, 111 Ji'an Road, Huangpu District, Shanghai</span></p>
   </div>
 </section>
 
 <footer>
   <div class="line"></div>
-  <b data-i18n="footer.firm">Shanghai Bohe Hanshang Law Firm</b> · <span data-i18n="footer.team">International Practice Team</span><br>
+  <b data-i18n="footer.firm">BOHE&amp;HANSEN Law Firm (BHS)</b> · <span data-i18n="footer.team">International Practice Team</span><br>
   <span data-i18n="footer.rights">© 2026 All rights reserved</span>
 </footer>
 
@@ -294,12 +297,12 @@
 /* ===== Translations ===== */
 const I18N = {
   en: {
-    title: "International Practice Team | Shanghai Bohe Hanshang Law Firm",
-    brand: { name: "Shanghai Bohe Hanshang Law Firm", sub: "International Practice Team" },
+    title: "International Practice Team | BOHE&HANSEN Law Firm (BHS)",
+    brand: { name: "BOHE&HANSEN Law Firm (BHS)", sub: "International Practice Team" },
     nav: { team: "Our Team", practice: "Practice Areas", contact: "Contact" },
     hero: {
       eyebrow: "Cross-Border Legal Counsel",
-      firm: "Shanghai Bohe Hanshang Law Firm",
+      firm: "BOHE&HANSEN Law Firm (BHS)",
       title: "International Practice Team",
       sub: "Trilingual Legal Services",
       desc: "Bridging Chinese and Japanese, integrating legal, technical and commercial perspectives, we provide pragmatic and efficient one-stop legal services to Chinese and foreign enterprises — especially Japanese-invested companies.",
@@ -355,9 +358,11 @@ const I18N = {
     contact: {
       kicker: "Get In Touch", title: "Let's Connect",
       desc: "Whether it's routine legal advice or a complex cross-border commercial matter, we are ready to listen and help.",
-      names: ["Liu Chen","Zhao Shuo","Hu Jian"]
+      names: ["Liu Chen","Zhao Shuo","Hu Jian"],
+      addrLabel: "Office Address",
+      address: "19th Floor, Tower T1, Pacific Xintiandi, 111 Ji'an Road, Huangpu District, Shanghai"
     },
-    footer: { firm: "Shanghai Bohe Hanshang Law Firm", team: "International Practice Team", rights: "© 2026 All rights reserved" }
+    footer: { firm: "BOHE&HANSEN Law Firm (BHS)", team: "International Practice Team", rights: "© 2026 All rights reserved" }
   },
 
   zh: {
@@ -422,18 +427,20 @@ const I18N = {
     contact: {
       kicker: "Get In Touch", title: "期待与您建立联系",
       desc: "无论是日常法律咨询，还是复杂的跨境商事议题，我们都乐意倾听并提供专业支持。",
-      names: ["刘晨","赵硕","胡键"]
+      names: ["刘晨","赵硕","胡键"],
+      addrLabel: "办公地址",
+      address: "上海市黄浦区吉安路111号 太平洋新天地T1栋19楼"
     },
     footer: { firm: "上海博和汉商律师事务所", team: "涉外业务律师团队", rights: "© 2026 保留所有权利" }
   },
 
   ja: {
-    title: "渉外業務弁護士チーム | 上海博和漢商法律事務所",
-    brand: { name: "上海博和漢商法律事務所", sub: "渉外業務弁護士チーム" },
+    title: "渉外業務弁護士チーム | 上海博和漢商法律事務所（BHS）",
+    brand: { name: "上海博和漢商法律事務所（BHS）", sub: "渉外業務弁護士チーム" },
     nav: { team: "チーム紹介", practice: "業務分野", contact: "お問い合わせ" },
     hero: {
       eyebrow: "Cross-Border Legal Counsel",
-      firm: "上海博和漢商法律事務所",
+      firm: "上海博和漢商法律事務所（BHS）",
       title: "渉外業務弁護士チーム",
       sub: "International Practice Team",
       desc: "中国語・日本語のバイリンガルを架け橋とし、法律・技術・ビジネスの視点を融合させ、中国・外国企業、とりわけ日系企業に対して実務的で効率的なワンストップ法律サービスを提供します。",
@@ -468,7 +475,7 @@ const I18N = {
              '<ul>'+
              '<li><b>日系企業対応の専門家：</b>日系企業の文化とビジネスロジックを深く理解し、労務コンプライアンスから商事紛争解決まで包括的に支援します。</li>'+
              '<li><b>技術に強いコンプライアンス担当：</b>ネットワーク・データアーキテクチャを横断的に把握し、サイバーセキュリティ、データセキュリティ、個人情報保護に注力し、デジタルトランスフォーメーションをコンプライアンス面から支えます。</li>'+
-             '<li><b>シームレスな多言語対応：</b>ビジネスレベルの日本語と英語を使いこなし、コミュニケーションの壁を越えて涉外法務ニーズに正確に対応します。</li>'+
+             '<li><b>シームレスな多言語対応：</b>ビジネスレベルの日本語と英語を使いこなし、コミュニケーションの壁を越えて渉外法務ニーズに正確に対応します。</li>'+
              '</ul>'+
              '<p>企業の日常的なコンプライアンスと契約リスク管理、労働紛争・商事訴訟仲裁、データ越境移転・プライバシー保護体制の構築などの課題に対応しています。主なサービス業界は、自動車安全部品、商事貿易、製造加工、不動産・建設などです。</p>'+
              '<div class="lang">🗣 使用言語：<b>中国語、日本語、英語</b></div>'
@@ -483,15 +490,17 @@ const I18N = {
         { ic: "◇", title: "企業コンプライアンスとガバナンス", desc: "コンプライアンス体制の構築、商事取引のリスク管理、汚職防止・贈収賄防止研修、労務コンプライアンス支援。" },
         { ic: "▣", title: "サイバーセキュリティとデータ保護", desc: "サイバーセキュリティ、データセキュリティ、個人情報保護、データ越境移転、プライバシー保護体制の構築。" },
         { ic: "✦", title: "外国直接投資（FDI）", desc: "外資系企業の設立・変更・清算、および日系企業の中国における顧問弁護士サービス。" },
-        { ic: "◎", title: "渉外多言語サービス", desc: "中国語・日本語・英語による法務コミュニケーション。日系企業の文化を深く理解し、涉外の法務・ビジネスニーズに正確に対応します。" }
+        { ic: "◎", title: "渉外多言語サービス", desc: "中国語・日本語・英語による法務コミュニケーション。日系企業の文化を深く理解し、渉外の法務・ビジネスニーズに正確に対応します。" }
       ]
     },
     contact: {
       kicker: "Get In Touch", title: "お問い合わせ",
       desc: "日常的な法律相談から複雑な越境商事案件まで、お気軽にご相談ください。専門的なサポートを提供いたします。",
-      names: ["劉 晨","趙 碩","胡 鍵"]
+      names: ["劉 晨","趙 碩","胡 鍵"],
+      addrLabel: "所在地",
+      address: "上海市黄浦区吉安路111号 太平洋新天地T1棟19階"
     },
-    footer: { firm: "上海博和漢商法律事務所", team: "渉外業務弁護士チーム", rights: "© 2026 All rights reserved" }
+    footer: { firm: "上海博和漢商法律事務所（BHS）", team: "渉外業務弁護士チーム", rights: "© 2026 All rights reserved" }
   }
 };
 
