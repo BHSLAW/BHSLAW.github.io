@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>涉外业务律师团队 | International Practice Team</title>
+<style>
+  :root{
+    --navy:#12243c;
+    --navy-2:#1b3455;
+    --navy-3:#0d1a2d;
+    --gold:#c2a15a;
+    --gold-light:#d9c18a;
+    --ink:#2a2f38;
+    --muted:#6b7280;
+    --paper:#f7f5f0;
+    --line:#e4dfd3;
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",Georgia,serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased;}
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(18,36,60,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(194,161,90,.25);
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand .mark{
+    width:40px;height:40px;border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-family:var(--serif);font-size:20px;letter-spacing:-2px;
+  }
+  .brand .txt b{display:block;color:#fff;font-family:var(--serif);font-size:18px;letter-spacing:3px;}
+  .brand .txt span{display:block;color:var(--gold-light);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;}
+  nav{display:flex;gap:34px;}
+  nav a{color:#dfe4ea;text-decoration:none;font-size:13px;letter-spacing:1px;transition:color .3s;}
+  nav a:hover{color:var(--gold-light);}
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:88vh;margin-top:74px;
+    background:
+      radial-gradient(circle at 15% 20%,rgba(194,161,90,.12),transparent 45%),
+      linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:80px 6vw;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.025) 80px);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:900px;}
+  .hero .eyebrow{
+    color:var(--gold-light);font-size:12px;letter-spacing:6px;text-transform:uppercase;
+    display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:30px;
+  }
+  .hero .eyebrow::before,.hero .eyebrow::after{content:"";width:46px;height:1px;background:var(--gold);}
+  .hero .firm-name{
+    font-family:var(--serif);color:var(--gold-light);font-size:clamp(20px,3vw,32px);
+    letter-spacing:6px;margin-bottom:20px;
+  }
+  .hero h1{
+    font-family:var(--serif);color:#fff;font-size:clamp(42px,7vw,82px);
+    font-weight:600;letter-spacing:8px;line-height:1.2;margin-bottom:18px;
+  }
+  .hero .en{color:var(--gold-light);font-family:Georgia,serif;font-size:15px;letter-spacing:7px;text-transform:uppercase;margin-bottom:34px;}
+  .hero p{color:#c7d0dc;font-size:16px;max-width:660px;margin:0 auto 42px;line-height:2;}
+  .hero .cta{
+    display:inline-block;padding:13px 38px;border:1px solid var(--gold);
+    color:var(--gold-light);text-decoration:none;font-size:13px;letter-spacing:2px;
+    transition:all .35s;
+  }
+  .hero .cta:hover{background:var(--gold);color:var(--navy-3);}
+
+  /* ===== Section shared ===== */
+  .section{padding:100px 6vw;max-width:1200px;margin:0 auto;}
+  .sec-head{text-align:center;margin-bottom:70px;}
+  .sec-head .kicker{color:var(--gold);font-size:12px;letter-spacing:5px;text-transform:uppercase;margin-bottom:14px;}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);color:var(--navy);letter-spacing:3px;margin-bottom:16px;}
+  .sec-head .rule{width:60px;height:2px;background:var(--gold);margin:18px auto 0;}
+  .sec-head p{color:var(--muted);max-width:620px;margin:14px auto 0;font-size:15px;}
+
+  /* ===== Team ===== */
+  .team{background:#fff;}
+  .member{
+    display:grid;grid-template-columns:135px 1fr;gap:36px;align-items:start;
+    max-width:1080px;margin:0 auto 90px;padding-bottom:90px;border-bottom:1px solid var(--line);
+  }
+  .member:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .member.flip{grid-template-columns:1fr 135px;}
+  .member.flip .photo{order:2;}
+  .photo-wrap{position:relative;max-width:135px;}
+  .photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;background:#ddd;display:block;}
+  .photo-wrap::before{content:"";position:absolute;inset:-7px -7px 22px 7px;border:1px solid var(--gold);z-index:0;}
+  .photo{position:relative;z-index:1;}
+  .num{
+    position:absolute;bottom:-12px;left:-12px;z-index:2;
+    width:34px;height:34px;background:var(--navy);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:13px;
+  }
+  .info{padding-top:14px;}
+  .info .role{color:var(--gold);font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+  .info h3{font-family:var(--serif);font-size:38px;color:var(--navy);letter-spacing:4px;margin-bottom:6px;}
+  .info .email{color:var(--muted);font-size:13px;margin-bottom:26px;display:flex;align-items:center;gap:8px;}
+  .info .email a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid var(--line);}
+  .info .email a:hover{color:var(--gold);}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px;}
+  .tag{
+    padding:6px 14px;border:1px solid var(--line);color:var(--navy-2);
+    font-size:12px;letter-spacing:.5px;background:var(--paper);
+  }
+  .bio p{color:#4b5563;font-size:14.5px;margin-bottom:14px;line-height:2;}
+  .bio .lead{color:var(--navy);font-weight:600;}
+  .bio ul{list-style:none;margin:18px 0;}
+  .bio li{position:relative;padding-left:22px;margin-bottom:9px;color:#4b5563;font-size:14px;}
+  .bio li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);}
+  .lang{
+    display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+    padding-top:16px;border-top:1px solid var(--line);width:100%;
+    color:var(--muted);font-size:13px;
+  }
+  .lang b{color:var(--navy);font-weight:600;}
+
+  /* ===== Expertise ===== */
+  .expertise{background:var(--navy-3);color:#fff;}
+  .expertise .sec-head h2{color:#fff;}
+  .expertise .sec-head p{color:#9aa7b8;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+  .card{
+    border:1px solid rgba(194,161,90,.3);padding:34px 28px;
+    background:rgba(255,255,255,.02);transition:all .3s;
+  }
+  .card:hover{background:rgba(194,161,90,.08);border-color:var(--gold);transform:translateY(-4px);}
+  .card .ic{color:var(--gold);font-family:Georgia,serif;font-size:30px;margin-bottom:16px;}
+  .card h4{font-family:var(--serif);font-size:18px;letter-spacing:2px;margin-bottom:10px;}
+  .card p{color:#9aa7b8;font-size:13px;line-height:1.9;}
+
+  /* ===== Contact ===== */
+  .contact{text-align:center;}
+  .contact .big{font-family:var(--serif);font-size:clamp(26px,4vw,40px);color:var(--navy);letter-spacing:3px;margin-bottom:16px;}
+  .contact .desc{color:var(--muted);margin-bottom:34px;}
+  .contact .mail-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;}
+  .contact .mail-row a{
+    padding:12px 26px;border:1px solid var(--line);text-decoration:none;
+    color:var(--navy);font-size:13px;transition:all .3s;
+  }
+  .contact .mail-row a:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-3);color:#8b96a6;text-align:center;padding:34px 6vw;font-size:12px;letter-spacing:1px;}
+  footer .line{width:40px;height:1px;background:var(--gold);margin:0 auto 18px;}
+  footer b{color:var(--gold-light);font-family:var(--serif);letter-spacing:3px;}
+
+  /* ===== Reveal animation ===== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.show{opacity:1;transform:none;}
+
+  @media(max-width:860px){
+    nav{display:none;}
+    .hero{margin-top:70px;}
+    .member,.member.flip{grid-template-columns:1fr;gap:36px;}
+    .member.flip .photo{order:0;}
+    .photo{max-width:135px;}
+    .info h3{font-size:32px;}
+    .section{padding:70px 6vw;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">§</div>
+    <div class="txt"><b>上海博和汉商律师事务所</b><span>涉外业务律师团队 · International Practice Team</span></div>
+  </div>
+  <nav>
+    <a href="#team">团队介绍</a>
+    <a href="#expertise">业务领域</a>
+    <a href="#contact">联系我们</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Cross-Border Legal Counsel</div>
+    <div class="firm-name">上海博和汉商律师事务所</div>
+    <h1>涉外业务律师团队</h1>
+    <div class="en">International Practice Team</div>
+    <p>以中日双语为桥梁，融合法律、技术与商业视角，为中外企业特别是日资企业提供务实、高效的一站式法律服务。</p>
+    <a href="#team" class="cta">认识我们的团队</a>
+  </div>
+</section>
+
+<section class="section team" id="team">
+  <div class="sec-head reveal">
+    <div class="kicker">Our People</div>
+    <h2>专业团队</h2>
+    <div class="rule"></div>
+    <p>深耕商事争议、资本市场与企业合规三大领域，以跨语言能力与国际化视野，守护客户的每一次商业决策。</p>
+  </div>
+
+  <!-- 刘晨 -->
+  <article class="member reveal">
+    <div class="photo-wrap">
+      <img class="photo" src="assets/liuchen.png" alt="刘晨律师">
+      <div class="num">01</div>
+    </div>
+    <div class="info">
+      <div class="role">合伙人 · Partner</div>
+      <h3>刘 晨</h3>
+      <div class="email">✉ <a href="mailto:liuchen@bhslaw.cn">liuchen@bhslaw.cn</a></div>
+      <div class="tags">
+        <span class="tag">商事争端解决</span>
+        <span class="tag">企业合规</span>
+        <span class="tag">FDI 外商投资</span>
+        <span class="tag">劳动人事</span>
+        <span class="tag">数据合规</span>
+      </div>
+      <div class="bio">
+        <p class="lead">民商法领域的理论积淀与丰富实务经验并重，熟谙公司各类日常法律事务，尤擅长处理复杂商事争议。</p>
+        <p>主要执业领域为企业合规制度建设、商业交易合规风险防控，以及商事诉讼与仲裁。长期为多家著名日本跨国集团公司提供常年法律顾问服务，为日本在华企业的日常经营提供法律咨询与文件审查，并针对各类法律纠纷制定诉讼策略、应诉出庭。</p>
+        <p>具有丰富的 FDI 业务经验，承办过多家日资企业的公司设立、变更及清算项目；同时熟谙劳动法律实务，为多家国内外知名企业提供全方位、务实的劳动法解决方案，并在劳动合规、反腐败与商业贿赂等方面提供培训与支持。</p>
+        <ul>
+          <li>服务行业：工业品制造业、医药业、服务业、零售业、能源业等</li>
+        </ul>
+        <div class="lang">🗣 工作语言：<b>中文、日文（流利）</b></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 赵硕 -->
+  <article class="member reveal">
+    <div class="photo-wrap">
+      <img class="photo" src="assets/zhaoshuo.png" alt="赵硕律师">
+      <div class="num">02</div>
+    </div>
+    <div class="info">
+      <div class="role">合伙人 · Partner</div>
+      <h3>赵 硕</h3>
+      <div class="email">✉ <a href="mailto:zhaoshuo@bhslaw.cn">zhaoshuo@bhslaw.cn</a></div>
+      <div class="tags">
+        <span class="tag">资本市场</span>
+        <span class="tag">公司法</span>
+        <span class="tag">并购重组</span>
+        <span class="tag">常年法律顾问</span>
+        <span class="tag">私募基金</span>
+      </div>
+      <div class="bio">
+        <p class="lead">专注中国资本市场领域业务，并提供常年法律顾问服务，曾代表客户承办多个重大项目。</p>
+        <p>曾代表客户承办多个重大项目，包括重大资产重组、上市公司收购、企业再融资（定增、在上交所发行公司债券）、场外资本市场业务（全国中小企业股份转让系统、上海股权托管交易中心等）、私募股权 / 证券投资基金业务，以及其他涉及公司法、证券法的项目。</p>
+        <ul>
+          <li>服务行业：软件、人工智能、生物医药、餐饮、教育、传统制造业、金融业等</li>
+        </ul>
+        <div class="lang">🗣 工作语言：<b>中文</b></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 胡键 -->
+  <article class="member reveal">
+    <div class="photo-wrap">
+      <img class="photo" src="assets/hujian.png" alt="胡键律师">
+      <div class="num">03</div>
+    </div>
+    <div class="info">
+      <div class="role">合伙人 · Partner</div>
+      <h3>胡 键</h3>
+      <div class="email">✉ <a href="mailto:hujian@bhslaw.cn">hujian@bhslaw.cn</a></div>
+      <div class="tags">
+        <span class="tag">企业合规</span>
+        <span class="tag">网络安全</span>
+        <span class="tag">个人信息保护</span>
+        <span class="tag">M&amp;A</span>
+        <span class="tag">劳动人事</span>
+        <span class="tag">数据出境</span>
+      </div>
+      <div class="bio">
+        <p class="lead">15 年法律实战经验——不仅懂法条，更懂技术与商业。以"法律 + 技术"双重视角，为中外企业特别是日资企业提供务实、高效的一站式解决方案。</p>
+        <ul>
+          <li><b>日企服务专家：</b>深谙日企文化与商业逻辑，提供从劳动人事合规到商事纠纷解决的全方位护航。</li>
+          <li><b>技术派合规官：</b>跨界掌握网络与数据架构，专注网络安全、数据安全及个人信息保护，助力数字化转型合规无忧。</li>
+          <li><b>无缝跨语言服务：</b>精通日语（商务级）、熟练英语，打破沟通壁垒，精准对接涉外法律需求。</li>
+        </ul>
+        <p>擅长解决企业日常合规与合同风控、劳动争议与商事诉讼仲裁、数据出境与隐私保护体系建设等议题。主要服务行业涵盖汽车安全部件、商事贸易、制造加工、房地产及建筑工程等。</p>
+        <div class="lang">🗣 工作语言：<b>中文、日文、英文</b></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section expertise" id="expertise">
+  <div class="sec-head reveal">
+    <div class="kicker">Areas of Practice</div>
+    <h2>核心业务领域</h2>
+    <div class="rule"></div>
+    <p>立足中日双语法律服务优势，覆盖企业全生命周期的关键法律需求。</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><div class="ic">⚖</div><h4>商事争端解决</h4><p>复杂商事诉讼与仲裁、诉讼策略制定与出庭应诉，为企业争议提供务实解决方案。</p></div>
+    <div class="card reveal"><div class="ic">◈</div><h4>资本市场与公司</h4><p>重大资产重组、上市公司收购、再融资、场外资本市场及私募基金等法律服务。</p></div>
+    <div class="card reveal"><div class="ic">◇</div><h4>企业合规治理</h4><p>合规制度建设、商业交易风险防控、反腐败与商业贿赂培训及劳动合规支持。</p></div>
+    <div class="card reveal"><div class="ic">▣</div><h4>网络与数据保护</h4><p>网络安全、数据安全、个人信息保护、数据出境与隐私保护体系建设。</p></div>
+    <div class="card reveal"><div class="ic">✦</div><h4>外商投资 FDI</h4><p>外商投资企业设立、变更、清算，以及日资企业在华经营的常年法律顾问服务。</p></div>
+    <div class="card reveal"><div class="ic">◎</div><h4>涉外跨语言服务</h4><p>中日英多语言法律沟通，深谙日企文化，精准对接涉外法律与商务需求。</p></div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="sec-head reveal">
+    <div class="kicker">Get In Touch</div>
+  </div>
+  <div class="reveal">
+    <div class="big">期待与您建立联系</div>
+    <p class="desc">无论是日常法律咨询，还是复杂的跨境商事议题，我们都乐意倾听并提供专业支持。</p>
+    <div class="mail-row">
+      <a href="mailto:liuchen@bhslaw.cn">刘晨 · liuchen@bhslaw.cn</a>
+      <a href="mailto:zhaoshuo@bhslaw.cn">赵硕 · zhaoshuo@bhslaw.cn</a>
+      <a href="mailto:hujian@bhslaw.cn">胡键 · hujian@bhslaw.cn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="line"></div>
+  <b>上海博和汉商律师事务所</b> · 涉外业务律师团队<br>
+  © 2026 保留所有权利
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
