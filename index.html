@@ -25,8 +25,8 @@
     --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans JP",Arial,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 
   /* ===== Header ===== */
   header{
@@ -108,7 +108,7 @@
   .sec-head p{color:var(--muted);max-width:660px;margin:14px auto 0;font-size:15px;}
 
   /* ===== Team ===== */
-  .team{background:#fff;}
+  .team{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax);}
   .member{
     display:grid;grid-template-columns:135px 1fr;gap:36px;align-items:start;
     max-width:1080px;margin:0 auto 90px;padding-bottom:90px;border-bottom:1px solid var(--line);
@@ -143,7 +143,7 @@
   .lang b{color:var(--navy);font-weight:600;}
 
   /* ===== Expertise ===== */
-  .expertise{background:var(--navy-3);color:#fff;}
+  .expertise{background:var(--navy-3);color:#fff;box-shadow:0 0 0 100vmax var(--navy-3);clip-path:inset(0 -100vmax);}
   .expertise .sec-head h2{color:#fff;}
   .expertise .sec-head p{color:#9aa7b8;}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
