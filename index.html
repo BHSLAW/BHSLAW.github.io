@@ -60,40 +60,12 @@
 
   /* ===== Hero ===== */
   .hero{
-    min-height:88vh;margin-top:74px;
-    background:
-      radial-gradient(circle at 15% 20%,rgba(194,161,90,.12),transparent 45%),
-      linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    padding:80px 6vw;position:relative;overflow:hidden;
+    margin-top:74px;position:relative;overflow:hidden;
+    background:#0d1a2d;
   }
-  .hero::after{
-    content:"";position:absolute;inset:0;
-    background:repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.025) 80px);
-    pointer-events:none;
+  .hero img.hero-img{
+    width:100%;height:auto;display:block;object-fit:cover;object-position:center;
   }
-  .hero-inner{position:relative;z-index:2;max-width:900px;}
-  .hero .eyebrow{
-    color:var(--gold-light);font-size:12px;letter-spacing:6px;text-transform:uppercase;
-    display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:30px;
-  }
-  .hero .eyebrow::before,.hero .eyebrow::after{content:"";width:46px;height:1px;background:var(--gold);}
-  .hero .firm-name{
-    font-family:var(--serif);color:var(--gold-light);font-size:clamp(18px,2.8vw,30px);
-    letter-spacing:4px;margin-bottom:20px;
-  }
-  .hero h1{
-    font-family:var(--serif);color:#fff;font-size:clamp(36px,6.4vw,74px);
-    font-weight:600;letter-spacing:5px;line-height:1.2;margin-bottom:18px;
-  }
-  .hero .sub{color:var(--gold-light);font-family:Georgia,serif;font-size:15px;letter-spacing:6px;text-transform:uppercase;margin-bottom:34px;}
-  .hero p{color:#c7d0dc;font-size:16px;max-width:680px;margin:0 auto 42px;line-height:2;}
-  .hero .cta{
-    display:inline-block;padding:13px 38px;border:1px solid var(--gold);
-    color:var(--gold-light);text-decoration:none;font-size:13px;letter-spacing:2px;
-    transition:all .35s;background:transparent;cursor:pointer;
-  }
-  .hero .cta:hover{background:var(--gold);color:var(--navy-3);}
 
   /* ===== Section shared ===== */
   .section{padding:100px 6vw;max-width:1200px;margin:0 auto;}
@@ -194,7 +166,6 @@
     .brand .txt b{font-size:12px;}
     .brand .txt span{display:none;}
     .lang-switch button{padding:6px 8px;font-size:10px;}
-    .hero h1{letter-spacing:2px;}
   }
 </style>
 </head>
@@ -220,14 +191,7 @@
 </header>
 
 <section class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow" data-i18n="hero.eyebrow">Cross-Border Legal Counsel</div>
-    <div class="firm-name" data-i18n="hero.firm">BOHE&amp;HANSEN Law Firm (BHS)</div>
-    <h1 data-i18n="hero.title">International Practice Team</h1>
-    <div class="sub" data-i18n="hero.sub">Trilingual Legal Services</div>
-    <p data-i18n="hero.desc">Bridging Chinese and Japanese, integrating legal, technical and commercial perspectives, we provide pragmatic and efficient one-stop legal services to Chinese and foreign enterprises — especially Japanese-invested companies.</p>
-    <a href="#team" class="cta" data-i18n="hero.cta">Meet Our Team</a>
-  </div>
+  <img class="hero-img" src="assets/hero_clouds.jpg" alt="BOHE & HANSEN 博采众长 和合天下">
 </section>
 
 <section class="section expertise" id="expertise">
