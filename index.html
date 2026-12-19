@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>International Practice Team | BOHE&amp;HANSEN Law Firm (BHS)</title>
 <meta name="description" content="International Practice Team at BOHE&HANSEN Law Firm (BHS) — cross-border legal services in Chinese, Japanese and English.">
+<link rel="canonical" id="canonical" href="https://bhslaW.github.io/">
+<link rel="alternate" hreflang="en" href="https://bhslaW.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://bhslaW.github.io/?lang=zh">
+<link rel="alternate" hreflang="ja" href="https://bhslaW.github.io/?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://bhslaW.github.io/">
 <style>
   :root{
     --navy:#12243c;
@@ -558,6 +563,8 @@ function render(lang) {
     const url = new URL(window.location.href);
     url.searchParams.set('lang', lang);
     history.replaceState(null, '', url.toString());
+    const canon = document.getElementById('canonical');
+    if (canon) canon.href = lang === 'en' ? 'https://bhslaW.github.io/' : 'https://bhslaW.github.io/?lang=' + lang;
   } catch (e) {}
 
   observeReveals();
